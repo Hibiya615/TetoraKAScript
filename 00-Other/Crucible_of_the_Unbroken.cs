@@ -25,13 +25,13 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 namespace Crucible_of_the_Unbroken;
 
 [ScriptType(guid: "eb6fe4f3-0f9f-40a8-9c76-daeb0a11554c", name: "斗兽奇弈", territorys: [1339, 1340, 1341, 1342, 1343],
-    version: "0.0.1.4", author: "Tetora", note: noteStr)]
+    version: "0.0.1.5", author: "Tetora", note: noteStr)]
 
 public class Crucible_of_the_Unbroken
 {
     const string noteStr =
         """
-        v0.0.1.4:
+        v0.0.1.5:
         斗兽奇弈 / 闘獣練 / Crucible of the Unbroken
         初版绘制
         "逃课关闭部分无用提示" 将关闭大部分净化、驱散、打断等提示
@@ -357,11 +357,18 @@ public class Crucible_of_the_Unbroken
         dp.DestoryAt = @event.ActionId() == 46912 ? 5700 : 9000;
         accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Fan, dp);
     }
+    
+    [ScriptMethod(name: "强敌#1: 奇子·食人魔_猛火喷发（火AOE）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^46915$"])]
+    public void 食人魔_猛火喷发(Event @event, ScriptAccessory accessory)
+    {
+        if (isText && isThirdDegree)accessory.Method.TextInfo($"[火] AOE", duration: 3700, true);
+        if (isTTS) accessory.Method.TTS($"AOE");
+    }
 
     [ScriptMethod(name: "强敌#1: 奇子·食人魔_火球生成（TTS）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^46921$"])]
     public void 食人魔_火球生成(Event @event, ScriptAccessory accessory)
     {
-        if (isText) accessory.Method.TextInfo($"躲避连线火球", duration: 3000, true);
+        if (isText) accessory.Method.TextInfo($"[溜溜球] 躲避连线火球", duration: 19100, true);
         if (isTTS) accessory.Method.TTS($"躲避连线火球");
     }
 
@@ -373,7 +380,7 @@ public class Crucible_of_the_Unbroken
         dp.Color = accessory.Data.DefaultDangerColor.WithW(0.5f);
         dp.Owner = @event.SourceId();
         dp.Scale = new Vector2(10f);
-        dp.DestoryAt = 30000; // 不确定是不是固定时间爆炸还是距离判定
+        dp.DestoryAt = 15600; // 一定时间后 或 接触到玩家即开始读条钢铁 [46922 - 0.7s]，绘制持续到钢铁判定为止
         accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Circle, dp);
     }
 
@@ -387,6 +394,13 @@ public class Crucible_of_the_Unbroken
     public void 火球消失销毁(Event @event, ScriptAccessory accessory)
     {
         accessory.Method.RemoveDraw($"火球延烧.*");
+    }
+    
+    [ScriptMethod(name: "强敌#1: 奇子·食人魔_碎骨拳（火死刑）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^46920$"])]
+    public void 食人魔_碎骨拳(Event @event, ScriptAccessory accessory)
+    {
+        if (isText && isThirdDegree)accessory.Method.TextInfo($"[火] 死刑", duration: 4700, true);
+        if (isTTS) accessory.Method.TTS($"死刑");
     }
 
     [ScriptMethod(name: "头目: 魅惑女妖 帕德索_血雨（钢铁）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^46926$"])]
@@ -2634,8 +2648,8 @@ public class Crucible_of_the_Unbroken
     [ScriptMethod(name: "敌人#1: 奇子·佛劳洛斯_飘忽爆破（麻痹死刑）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^49189$"])]
     public void 佛劳洛斯_飘忽爆破(Event @event, ScriptAccessory accessory)
     {
-        if (isText)accessory.Method.TextInfo(isThirdDegree? $"麻痹死刑（宝宝挑衅）" : "麻痹死刑", duration: 6000, true);
-        if (isTTS)accessory.Method.TTS(isThirdDegree? $"麻痹死刑（宝宝挑衅）" : "麻痹死刑");
+        if (isText)accessory.Method.TextInfo(isThirdDegree? $"麻痹死刑" : "麻痹死刑", duration: 6000, true);
+        if (isTTS)accessory.Method.TTS(isThirdDegree? $"麻痹死刑" : "麻痹死刑");
     }
     
     [ScriptMethod(name: "敌人#1: 奇子·佛劳洛斯_电流冲击（钢铁）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^49191$"])]
@@ -3004,6 +3018,12 @@ public class Crucible_of_the_Unbroken
         accessory.Method.RemoveDraw($"火球_延烧.*");
     }
     
+    [ScriptMethod(name: "敌人#2: 火球_延烧提前销毁", eventType: EventTypeEnum.Death, eventCondition: ["TargetDataId:regex:^19696$"],userControl: false)]
+    public void 火球_延烧提前销毁(Event @event, ScriptAccessory accessory)
+    {
+        accessory.Method.RemoveDraw($"火球_延烧.*");
+    }
+    
     [ScriptMethod(name: "敌人#2: 火焰旋风（月环连线）", eventType: EventTypeEnum.AddCombatant, eventCondition: ["DataId:19699"])]
     public void 火焰旋风连线(Event @event, ScriptAccessory accessory)
     {
@@ -3026,7 +3046,7 @@ public class Crucible_of_the_Unbroken
         dp.Color = accessory.Data.DefaultDangerColor.WithW(0.6f);
         dp.Owner = @event.SourceId();
         dp.Scale = new Vector2(50f);
-        dp.InnerScale = new Vector2(3.5f);
+        dp.InnerScale = new Vector2(3f);
         dp.Radian = float.Pi * 2;
         dp.DestoryAt = 4700;
         accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Donut, dp);
@@ -3038,6 +3058,34 @@ public class Crucible_of_the_Unbroken
         // if (isCheeseStrat) return;
         if (isText)accessory.Method.TextInfo($"准备驱散 <火蛟>（借用-水栖波）", duration: 5000, false);
         if (isTTS)accessory.Method.TTS($"准备驱散火蛟");
+    }
+    
+    [ScriptMethod(name: "敌人#2: 奇子·棘鼹（出现提示）", eventType: EventTypeEnum.AddCombatant, eventCondition: ["DataId:regex:^19698$"],suppress:3000)]
+    public void 棘鼹出现提示(Event @event, ScriptAccessory accessory)
+    {        
+        var barbmoles = accessory.Data.Objects.GetByDataId(19698);
+        if (barbmoles == null) return;
+        foreach (var barbmole in barbmoles)
+        {
+            IntPtr omenHandle = accessory.Method.VfxMethod.CreateLockOn (569,barbmole.EntityId,new Vector4(1f,0f,0f,1f), 7000);
+        }
+        // if (isText)accessory.Method.TextInfo($"小怪出现", duration: 3000, true);
+        if (isTTS) accessory.Method.TTS($"小怪出现");
+    }
+    
+    [ScriptMethod(name: "敌人#2: 奇子·狱蟾蜍（出现挑衅提示）", eventType: EventTypeEnum.AddCombatant, eventCondition: ["DataId:regex:^19700$"])]
+    public void 狱蟾蜍出现提示(Event @event, ScriptAccessory accessory)
+    {
+        // 蓝闪蝶 DataId是19701，被吃的时候有一个蟾蜍TID的StatusID:3572，且Targetable会同时变成不可选中，如果需要的话可以用这个报
+        if (isText)accessory.Method.TextInfo($"挑衅 <狱蟾蜍>，并拉去喂 <蓝闪蝶>", duration: 5000, true);
+        if (isTTS) accessory.Method.TTS($"挑衅狱蟾蜍");
+    }
+    
+    [ScriptMethod(name: "敌人#2: 奇子·狱蟾蜍（击杀提示）", eventType: EventTypeEnum.StatusRemove, eventCondition: ["StatusID:regex:^989$"])]
+    public void 狱蟾蜍击杀提示(Event @event, ScriptAccessory accessory)
+    {
+        if (isText)accessory.Method.TextInfo($"击杀 <狱蟾蜍>", duration: 3000, true);
+        if (isTTS) accessory.Method.TTS($"击杀狱蟾蜍");
     }
     
     [ScriptMethod(name: "强敌#2: 奇子·杜尔迦_雷气释放（钢铁）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^4926[56]$"])]
