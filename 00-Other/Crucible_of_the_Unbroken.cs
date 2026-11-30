@@ -25,13 +25,13 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 namespace Crucible_of_the_Unbroken;
 
 [ScriptType(guid: "eb6fe4f3-0f9f-40a8-9c76-daeb0a11554c", name: "斗兽奇弈", territorys: [1339, 1340, 1341, 1342, 1343],
-    version: "0.0.1.5", author: "Tetora", note: noteStr)]
+    version: "0.0.1.6", author: "Tetora", note: noteStr)]
 
 public class Crucible_of_the_Unbroken
 {
     const string noteStr =
         """
-        v0.0.1.5:
+        v0.0.1.6:
         斗兽奇弈 / 闘獣練 / Crucible of the Unbroken
         初版绘制
         "逃课关闭部分无用提示" 将关闭大部分净化、驱散、打断等提示
@@ -1312,9 +1312,35 @@ public class Crucible_of_the_Unbroken
     [ScriptMethod(name: "敌人#2: 奇子·尤弥尔之壳 击杀止步提示", eventType: EventTypeEnum.Death, eventCondition: ["TargetDataId:regex:^19604$"])]
     public void 尤弥尔_击杀止步提示(Event @event, ScriptAccessory accessory)
     {
-        if (isCheeseStrat) return;
+        if (isCheeseStrat || isThirdDegree) return;
         if (isText) accessory.Method.TextInfo($"看时机止步 <尤弥尔>", duration: 5000, false);
         if (isTTS) accessory.Method.TTS($"止步尤弥尔");
+    }
+    
+    [ScriptMethod(name: "敌人#2: 奇子·尤弥尔_首角抢攻（顺劈平A）", eventType: EventTypeEnum.AddCombatant, eventCondition: ["DataId:regex:^19604$"])]
+    public void 尤弥尔_首角抢攻(Event @event, ScriptAccessory accessory)
+    {
+        if (!isThirdDegree) return;
+        var dp = accessory.Data.GetDefaultDrawProperties();
+        dp.Name = $"首角抢攻{@event.SourceId}";
+        dp.Color = accessory.Data.DefaultDangerColor.WithW(0.25f);
+        dp.Owner = @event.SourceId();
+        dp.Scale = new Vector2(7f);
+        dp.Radian = 120f.DegToRad();
+        dp.DestoryAt = 60000;
+        accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Fan, dp);
+    }
+    
+    [ScriptMethod(name: "首角抢攻销毁", eventType: EventTypeEnum.StatusRemove, eventCondition: ["StatusID:regex:^2198$"],userControl: false)]
+    public void 首角抢攻销毁(Event @event, ScriptAccessory accessory)
+    {
+        accessory.Method.RemoveDraw($"首角抢攻.*");
+    }
+    
+    [ScriptMethod(name: "首角抢攻销毁备用", eventType: EventTypeEnum.ObjectVfx, eventCondition: ["Id:regex:^2967$"],userControl: false)]
+    public void 首角抢攻销毁备用(Event @event, ScriptAccessory accessory)
+    {
+        accessory.Method.RemoveDraw($"首角抢攻.*");
     }
 
     [ScriptMethod(name: "敌人#3: 奇子·卡托布莱帕斯_魔兽咆哮（AOE）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^48504$"])]
@@ -1585,7 +1611,7 @@ public class Crucible_of_the_Unbroken
     
     // 诱导之歌 移动距离约为 27.2m , StatusID 2162 为移动命令：后
     
-    [ScriptMethod(name: "随机#1: 奇子·仙人花（击杀提示）", eventType: EventTypeEnum.AddCombatant, eventCondition: ["DataId:regex:^19623$"],suppress:1000)]
+    [ScriptMethod(name: "随机#1: 奇子·仙人花（击杀提示）", eventType: EventTypeEnum.Targetable, eventCondition: ["DataId:regex:^19623$"],suppress:1000)]
     public void 仙人花击杀提示(Event @event, ScriptAccessory accessory)
     {
         var flowertenders = accessory.Data.Objects.GetByDataId(19623);
