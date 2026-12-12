@@ -25,13 +25,13 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 namespace Crucible_of_the_Unbroken;
 
 [ScriptType(guid: "eb6fe4f3-0f9f-40a8-9c76-daeb0a11554c", name: "斗兽奇弈", territorys: [1339, 1340, 1341, 1342, 1343],
-    version: "0.0.1.6", author: "Tetora", note: noteStr)]
+    version: "0.0.1.7", author: "Tetora", note: noteStr)]
 
 public class Crucible_of_the_Unbroken
 {
     const string noteStr =
         """
-        v0.0.1.6:
+        v0.0.1.7:
         斗兽奇弈 / 闘獣練 / Crucible of the Unbroken
         初版绘制
         "逃课关闭部分无用提示" 将关闭大部分净化、驱散、打断等提示
@@ -1349,10 +1349,35 @@ public class Crucible_of_the_Unbroken
         // if (isText)accessory.Method.TextInfo($"AOE", duration: 2000, false);
         if (isTTS) accessory.Method.TTS($"AOE");
     }
-
+    
     // Todo. 钢铁球 DataId 19612, 读条48506 ; 月环球 DataId 19613 , 读条48508。 钢铁+月环22飞的情况按开始飞动顺序沿固定直线飞行到场边后释放
     // 魔眼移植 StatusID 2056 , Param 174; 带背对的情况固定一个个轮流来
     // [Tether 00C3] [VFX Channeling 195] vfx/channeling/eff/chn_ice_mouth01x.avfx / vfx/common/eff/mon_status01et.avfx
+    
+    [ScriptMethod(name: "敌人#3: 奇子·卡托布莱帕斯_邪光（顺劈）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^48512$"])]
+    public void 卡托布莱帕斯_邪光(Event @event, ScriptAccessory accessory)
+    {
+        var dp = accessory.Data.GetDefaultDrawProperties();
+        dp.Name = $"卡托布莱帕斯_邪光{@event.SourceId}";
+        dp.Color = accessory.Data.DefaultDangerColor;
+        dp.Owner = @event.SourceId();
+        dp.Scale = new Vector2(60f);
+        dp.Radian = 180f.DegToRad();
+        dp.DestoryAt = 6200;
+        accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Fan, dp);
+    }
+
+    [ScriptMethod(name: "敌人#3: 奇子·卡托布莱帕斯_魔眼（钢铁）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^48514$"])]
+    public void 卡托布莱帕斯_魔眼(Event @event, ScriptAccessory accessory)
+    {
+        var dp = accessory.Data.GetDefaultDrawProperties();
+        dp.Name = $"卡托布莱帕斯_魔眼{@event.SourceId}";
+        dp.Color = accessory.Data.DefaultDangerColor;
+        dp.Owner = @event.SourceId();
+        dp.Scale = new Vector2(8f);
+        dp.DestoryAt = 4700;
+        accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Circle, dp);
+    }
 
     [ScriptMethod(name: "强敌#1: 奇子·祖的蛋_孵化（击杀提示）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^48487$","SourceDataId:regex:^196(09|10)$"])]
     public void 祖的蛋_孵化(Event @event, ScriptAccessory accessory)
