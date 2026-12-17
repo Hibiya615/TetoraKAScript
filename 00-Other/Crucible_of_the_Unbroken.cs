@@ -25,13 +25,13 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 namespace Crucible_of_the_Unbroken;
 
 [ScriptType(guid: "eb6fe4f3-0f9f-40a8-9c76-daeb0a11554c", name: "斗兽奇弈", territorys: [1339, 1340, 1341, 1342, 1343],
-    version: "0.0.1.7", author: "Tetora", note: noteStr)]
+    version: "0.0.1.8", author: "Tetora", note: noteStr)]
 
 public class Crucible_of_the_Unbroken
 {
     const string noteStr =
         """
-        v0.0.1.7:
+        v0.0.1.8:
         斗兽奇弈 / 闘獣練 / Crucible of the Unbroken
         初版绘制
         "逃课关闭部分无用提示" 将关闭大部分净化、驱散、打断等提示
@@ -1442,6 +1442,7 @@ public class Crucible_of_the_Unbroken
         if (isTTS) accessory.Method.TTS($"远离扯线，然后去{dir}");
     }
 
+    /* 这东西好像是单体？
     [ScriptMethod(name: "强敌#1: 奇子·祖_强袭滑空（拉线范围）", eventType: EventTypeEnum.Tether, eventCondition: ["Id:regex:^0039$"])]
     public void 祖_强袭滑空(Event @event, ScriptAccessory accessory)
     {
@@ -1457,6 +1458,7 @@ public class Crucible_of_the_Unbroken
         dp.DestoryAt = 5700;
         accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Rect, dp);
     }
+    */
 
     [ScriptMethod(name: "强敌#1: 奇子·祖_前方乱流（顺劈）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^48497$"])]
     public void 祖_前方乱流(Event @event, ScriptAccessory accessory)
@@ -1471,7 +1473,19 @@ public class Crucible_of_the_Unbroken
         accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Fan, dp);
     }
     
-    // Todo. 强敌#1: 奇子·祖_后方乱流（扫尾）ActionId:regex:^48499$ 实体面向未确定
+    [ScriptMethod(name: "强敌#1: 奇子·祖_后方乱流（扫尾）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^48499$"])]
+    public void 祖_后方乱流(Event @event, ScriptAccessory accessory)
+    {
+        var dp = accessory.Data.GetDefaultDrawProperties();
+        dp.Name = $"后方乱流{@event.SourceId}";
+        dp.Color = accessory.Data.DefaultDangerColor;
+        dp.Owner = @event.SourceId();
+        dp.Scale = new Vector2(15f);
+        dp.Radian = 180f.DegToRad();
+        dp.Rotation = 180f.DegToRad();
+        dp.DestoryAt = 700;
+        accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Fan, dp);
+    }
     
     [ScriptMethod(name: "强敌#1: 奇子·祖_狂乱（死刑）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^50465$"])]
     public void 祖_狂乱(Event @event, ScriptAccessory accessory)
@@ -4203,7 +4217,6 @@ public class Crucible_of_the_Unbroken
                 break;
         }
         
-        MoltenMetalDelay = 0;
     }
     
     [ScriptMethod(name: "头目: 魔斧之主 劳妲_火焰魔刃（放置核爆提示）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^4946(5|8)$"])]
@@ -4226,6 +4239,8 @@ public class Crucible_of_the_Unbroken
         dp.DestoryAt = 10700;
         dp.ScaleMode = ScaleMode.ByTime;
         accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Circle, dp);
+        
+        MoltenMetalDelay = 0; // 重置 火焰魔刃·牢狱 正方形与钢铁绘制延迟判断
     }
     
     [ScriptMethod(name: "头目: 魔斧之主 劳妲_暴食战斧（转场击退）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^49473$"])]
@@ -4240,6 +4255,9 @@ public class Crucible_of_the_Unbroken
     {
         if (isText)accessory.Method.TextInfo($"【火】最后核爆", duration: 27300, true);
         if (isTTS)accessory.Method.TTS($"核爆转场");
+        IntPtr omenHandle = accessory.Method.VfxMethod.CreateOmen(251, new Vector3(40f),
+            @event.EffectPosition(), @event.SourceRotation(), new Vector4(1f,0f,0f,0.4f), 26800);
+        accessory.Method.VfxMethod.SetVfxSpeed(omenHandle,1f);
     }
     
     #endregion
