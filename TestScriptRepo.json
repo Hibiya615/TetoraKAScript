@@ -46,14 +46,14 @@
   {
     "Name": "禁地优雷卡 - 巴尔德西昂兵武塔",
     "Guid": "cb001385-81e0-4c16-8bb3-fb51fd70336a",
-    "Version": "0.0.0.2",
+    "Version": "0.0.0.4",
     "Author": "Tetora",
     "Repo": "https://github.com/Hibiya615/TetoraKAScript/tree/main",
     "Source": "",
     "DownloadUrl": "https://raw.githubusercontent.com/Hibiya615/TetoraKAScript/refs/heads/main/Field_Operations/The_Forbidden_Land_Eureka/The_Baldesion_Arsenal.cs",
     "Parts": [],
-    "Note": "v0.0.0.2:\r\n禁地优雷卡 - 巴尔德西昂兵武塔 初版绘制\r\n【施工中】",
-    "UpdateInfo": "API12",
+    "Note": "v0.0.0.4:\r\n禁地优雷卡 - 巴尔德西昂兵武塔 初版绘制\r\n【施工中】",
+    "UpdateInfo": "API15",
     "UpdateTime": "",
     "TerritoryIds": [
       827

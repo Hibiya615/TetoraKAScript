@@ -32,7 +32,7 @@ public class The_Baldesion_Arsenal
 {
     const string noteStr =
         """
-        v0.0.0.3:
+        v0.0.0.4:
         禁地优雷卡 - 巴尔德西昂兵武塔 初版绘制
         【施工中】没写完，没测过，必电，如果你是铁人可以帮我录个像
         """;

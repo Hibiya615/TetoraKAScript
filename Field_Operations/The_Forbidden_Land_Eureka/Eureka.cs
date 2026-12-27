@@ -49,6 +49,8 @@ public class Eureka
     #endregion
     
     #region 常风之地
+    [ScriptMethod(name: "————————  常风之地  ————————", eventType: EventTypeEnum.StartCasting, eventCondition: ["StatusId:regex:^99999$"])]
+    public void 常风之地(Event @event, ScriptAccessory accessory) { }
     
     [ScriptMethod(name: "LV14 波吕斐摩斯_百吨横扫（顺劈）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^10865$"])]
     public void 波吕斐摩斯_百吨横扫 (Event @event, ScriptAccessory accessory)
@@ -187,13 +189,22 @@ public class Eureka
     
     #region 恒冰之地
     
+    [ScriptMethod(name: "————————  恒冰之地  ————————", eventType: EventTypeEnum.StartCasting, eventCondition: ["StatusId:regex:^99999$"])]
+    public void 恒冰之地(Event @event, ScriptAccessory accessory) { }
+    
     #endregion
     
     #region 涌火之地
     
+    [ScriptMethod(name: "————————  涌火之地  ————————", eventType: EventTypeEnum.StartCasting, eventCondition: ["StatusId:regex:^99999$"])]
+    public void 涌火之地(Event @event, ScriptAccessory accessory) { }
+    
     #endregion
     
-    #region 风水之地
+    #region 丰水之地
+    
+    [ScriptMethod(name: "————————  丰水之地  ————————", eventType: EventTypeEnum.StartCasting, eventCondition: ["StatusId:regex:^99999$"])]
+    public void 丰水之地(Event @event, ScriptAccessory accessory) { }
     
     #endregion
     
