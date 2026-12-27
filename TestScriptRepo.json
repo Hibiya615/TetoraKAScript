@@ -5,9 +5,12 @@
     "Version": "0.0.0.5",
     "Author": "Tetora",
     "Repo": "https://github.com/Hibiya615/TetoraKAScript/tree/main",
+    "Source": "",
     "DownloadUrl": "https://raw.githubusercontent.com/Hibiya615/TetoraKAScript/refs/heads/main/Deep_Dungeon/Eureka_Orthos.cs",
+    "Parts": [],
     "Note": "v0.0.0.5:\r\n正统优雷卡绘制\r\n注：方法设置中的层数仅做分割线效果，并不是批量开关\r\n现支持层数：1~20、71~100\r\n严重错误：暂未支持【缓速】",
     "UpdateInfo": "v0.0.0.5 删除过时的EdgeTTS",
+    "UpdateTime": "",
     "TerritoryIds": [
       1099,
       1100,
@@ -22,14 +25,36 @@
     ]
   },
   {
+    "Name": "禁地优雷卡",
+    "Guid": "d4347e30-393f-409b-a05e-d5cac750e629",
+    "Version": "0.0.0.1",
+    "Author": "Tetora",
+    "Repo": "https://github.com/Hibiya615/TetoraKAScript/tree/main",
+    "Source": "",
+    "DownloadUrl": "https://raw.githubusercontent.com/Hibiya615/TetoraKAScript/refs/heads/main/Field_Operations/The_Forbidden_Land_Eureka/Eureka.cs",
+    "Parts": [],
+    "Note": "v0.0.0.1:\r\n禁地优雷卡 初版绘制",
+    "UpdateInfo": "v0.0.0.1: 缓慢摸鱼施工中 咕咕嘎嘎",
+    "UpdateTime": "",
+    "TerritoryIds": [
+      732,
+      763,
+      795,
+      827
+    ]
+  },
+  {
     "Name": "禁地优雷卡 - 巴尔德西昂兵武塔",
     "Guid": "cb001385-81e0-4c16-8bb3-fb51fd70336a",
     "Version": "0.0.0.2",
     "Author": "Tetora",
     "Repo": "https://github.com/Hibiya615/TetoraKAScript/tree/main",
+    "Source": "",
     "DownloadUrl": "https://raw.githubusercontent.com/Hibiya615/TetoraKAScript/refs/heads/main/Field_Operations/The_Forbidden_Land_Eureka/The_Baldesion_Arsenal.cs",
+    "Parts": [],
     "Note": "v0.0.0.2:\r\n禁地优雷卡 - 巴尔德西昂兵武塔 初版绘制\r\n【施工中】",
     "UpdateInfo": "API12",
+    "UpdateTime": "",
     "TerritoryIds": [
       827
     ]
@@ -40,9 +65,12 @@
     "Version": "0.0.0.2",
     "Author": "Tetora",
     "Repo": "https://github.com/Hibiya615/TetoraKAScript/tree/main",
+    "Source": "",
     "DownloadUrl": "https://raw.githubusercontent.com/Hibiya615/TetoraKAScript/refs/heads/main/02-A-Realm-Reborn/Raid-Bahamute/T03_T09_T13_for_BLU.cs",
+    "Parts": [],
     "Note": "v0.0.0.2:\r\n巴哈姆特大迷宫 普通难度绘制\r\n目前支持：T5\r\n计划中：T9 T13",
     "UpdateInfo": "API12",
+    "UpdateTime": "",
     "TerritoryIds": [
       196,
       245,
