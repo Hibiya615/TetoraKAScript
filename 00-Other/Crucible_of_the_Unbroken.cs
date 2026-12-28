@@ -25,13 +25,13 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 namespace Crucible_of_the_Unbroken;
 
 [ScriptType(guid: "eb6fe4f3-0f9f-40a8-9c76-daeb0a11554c", name: "斗兽奇弈", territorys: [1339, 1340, 1341, 1342, 1343],
-    version: "0.0.1.8", author: "Tetora", note: noteStr)]
+    version: "0.0.1.9", author: "Tetora", note: noteStr)]
 
 public class Crucible_of_the_Unbroken
 {
     const string noteStr =
         """
-        v0.0.1.8:
+        v0.0.1.9:
         斗兽奇弈 / 闘獣練 / Crucible of the Unbroken
         初版绘制
         "逃课关闭部分无用提示" 将关闭大部分净化、驱散、打断等提示
@@ -3149,6 +3149,7 @@ public class Crucible_of_the_Unbroken
     [ScriptMethod(name: "敌人#2: 奇子·狱蟾蜍（击杀提示）", eventType: EventTypeEnum.StatusRemove, eventCondition: ["StatusID:regex:^989$"])]
     public void 狱蟾蜍击杀提示(Event @event, ScriptAccessory accessory)
     {
+        if (HelperExtensions.GetCurrentTerritoryId() != 1343) return;
         if (isText)accessory.Method.TextInfo($"击杀 <狱蟾蜍>", duration: 3000, true);
         if (isTTS) accessory.Method.TTS($"击杀狱蟾蜍");
     }

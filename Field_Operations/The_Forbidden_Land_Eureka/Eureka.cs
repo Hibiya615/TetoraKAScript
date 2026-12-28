@@ -52,6 +52,36 @@ public class Eureka
     [ScriptMethod(name: "————————  常风之地  ————————", eventType: EventTypeEnum.StartCasting, eventCondition: ["StatusId:regex:^99999$"])]
     public void 常风之地(Event @event, ScriptAccessory accessory) { }
     
+    // 常风元灵 DataId:8260 ActionId:10053 元灵的气息
+    
+    [ScriptMethod(name: "LV17 瓦尔斯卡尼特_唧唧咋咋（睡眠钢铁）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^10584$"])]
+    public void 瓦尔斯卡尼特_唧唧咋咋(Event @event, ScriptAccessory accessory)
+    {
+        var dp = accessory.Data.GetDefaultDrawProperties();
+        dp.Name = $"瓦尔斯卡尼特_唧唧咋咋{@event.SourceId}";
+        dp.Color = accessory.Data.DefaultDangerColor;
+        dp.Owner = @event.SourceId();
+        dp.Scale = new Vector2(5.7f);
+        dp.DestoryAt = 3700;
+        accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Circle, dp);
+    }
+    
+    [ScriptMethod(name: "LV19 独眼怪_怒视（直线）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^10591$"])]
+    public void 独眼怪_怒视(Event @event, ScriptAccessory accessory)
+    {
+        var dp = accessory.Data.GetDefaultDrawProperties();
+        dp.Name = $"独眼怪_怒视{@event.SourceId}";
+        dp.Color = accessory.Data.DefaultDangerColor;
+        dp.Owner = @event.SourceId();
+        dp.Scale = new (7f, 21f);
+        dp.DestoryAt = 3700;
+        accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Rect, dp); 
+    }
+    
+    // LV9 兽脚怪人——盖因 ActionId:10851 对tid附加猎物 (StatusID:562) Debuff,持有该debuff的玩家需在10852 大凶眼 时【面对】BOSS
+    
+    // LV10 腐臭贤者——庞巴德 没东西可写
+    
     [ScriptMethod(name: "LV14 波吕斐摩斯_百吨横扫（顺劈）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^10865$"])]
     public void 波吕斐摩斯_百吨横扫 (Event @event, ScriptAccessory accessory)
     {
@@ -127,6 +157,12 @@ public class Eureka
         dp.DestoryAt = 2700;
         accessory.Method.SendDraw(DrawModeEnum.Default, DrawTypeEnum.Circle, dp);
     }
+    
+    // LV17 狂乱暗龙——法夫纳 巨龙吐息（10677）接顺劈刃尾横扫（10678）可以画一下，约判定后2.2s（吐息读条开始5.2s？）
+    
+    // LV18 异界魔犬——阿玛洛克 可能画个电球就差不多了？ 虚无火花 DataId 8555 放电 ActionId 10706
+    
+    // LV19 魔王之后——拉玛什图 目标圈5.5m 10661 右触手 62和63是打完之后的两个瞬发？规律暂不确定是不是看读条名字顺or逆打 ，10666开始是强制移动[StatusID:1257]前后左右
     
     [ScriptMethod(name: "LV20 帕祖祖_恐慌之风（AOE）", eventType: EventTypeEnum.StartCasting, eventCondition: ["ActionId:regex:^10393$"])]
     public void 帕祖祖_恐慌之风(Event @event, ScriptAccessory accessory)
